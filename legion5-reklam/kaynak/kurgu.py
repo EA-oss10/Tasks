@@ -373,6 +373,8 @@ SOL, BASLIK = 104, 104
 
 def yazilar(im, t):
     # ---- 1. perde
+    if t < 2.0:
+        karart(im, (-400, -400, 700, 270), 70, 1.0)                    # sol ustteki odak disi arka cikinti
     if .5 < t < 4.0:
         on, son = lerp(SOL - 260, SOL + 1250, seg(t, .55, 1.75)), lerp(SOL - 260, SOL + 1250, seg(t, 3.15, 3.95))
         yaz(im, "Bazıları takım kurar.", "kalin", 62, SOL + 16, BANT + 196, iz=lerp(0, 1.5, seg(t, .5, 4)),
