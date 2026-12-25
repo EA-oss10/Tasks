@@ -384,7 +384,7 @@ def yazilar(im, t):
         x = W / 2 - (gen + iz * len(m)) / 2
         on = lerp(x - 260, x + gen + 340, seg(t, 4.05, 4.85))
         # yaziyi kapaktan gecen isik siler (sagdan sola): sinir, isigin kadrajdaki sol kenarini izler
-        son = np.interp(t, (5.0, 5.067, 5.2, 5.333, 5.467, 5.6, 5.8, 5.9), (2000, 1740, 1420, 1070, 820, 620, 370, 240))
+        son = np.interp(t, (5.0, 5.067, 5.2, 5.333, 5.467, 5.6, 5.8, 5.9), (2000, 1690, 1350, 1010, 765, 575, 330, 230))
         yaz(im, m, "kalin", 74, x, H / 2 + 24, iz=iz, isik=lambda q: np.clip((on - q) / 240, 0, 1) * np.clip((son - q) / 260, 0, 1))
     # ---- 2. perde
     if 12.0 <= t < 14.0:

@@ -30,6 +30,6 @@ for i in $(seq 0 $((N - 1))); do echo "file p$i.mkv"; done > "$U/liste.txt"
 
 echo "5/5 son kodlama"
 ffmpeg -hide_banner -loglevel error -y -f concat -safe 0 -i "$U/liste.txt" -i "$U/muzik.wav" \
-  -c:v libx264 -preset slow -crf 17 -profile:v high -pix_fmt yuv420p -color_primaries bt709 -color_trc bt709 -colorspace bt709 \
+  -c:v libx264 -preset slow -crf 17 -x264-params aq-mode=3 -profile:v high -pix_fmt yuv420p -color_primaries bt709 -color_trc bt709 -colorspace bt709 \
   -c:a aac -b:a 320k -movflags +faststart ../legion5-reklam.mp4
 echo "bitti: legion5-reklam.mp4"
