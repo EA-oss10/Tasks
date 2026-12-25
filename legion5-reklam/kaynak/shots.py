@@ -554,7 +554,7 @@ def s09():
 
 
 # --------------------------------------------------------------- 4. perde: ekran
-@shot("S10", 4.0, w=1600, h=900, spp=9, seq=[*range(0, 90, 2), *range(90, 120)])
+@shot("S10", 4.0, w=1600, h=900, spp=9, seq=[*range(0, 12, 2), *range(12, 31), *range(32, 90, 2), *range(90, 120)])
 def s10():
     """Zifiri karanlikta OLED: gunes dogar, kamera ekranin icine dalar"""
     S = Screen("dogus")
@@ -734,7 +734,7 @@ def m8():
 
 
 # --------------------------------------------------------------- 6. perde: final
-@shot("S13", 7.0, w=1600, h=900, step=3, spp=10)
+@shot("S13", 7.0, w=1600, h=900, spp=10, seq=[*range(0, 19), *range(21, 210, 3), 209])
 def s13():
     """Kahraman cekim: agir orbit"""
     S = Screen()
