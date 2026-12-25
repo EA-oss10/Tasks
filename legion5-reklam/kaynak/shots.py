@@ -195,7 +195,7 @@ def letters(word_h, y, z, gap=None, five=True):
 
 
 # --------------------------------------------------------------- 1. perde: karanlik
-@shot("S01", 2.0, step=2, h=603, spp=12)
+@shot("S01", 2.0, step=1, h=603, spp=12)
 def s01():
     """Kapali kapagin on kenarinda ilerleyen isik cizgisi"""
     L = A.build_laptop(Screen().img)
@@ -216,7 +216,7 @@ def s01():
     return upd, []
 
 
-@shot("S02", 2.0, step=2, h=603, spp=12)
+@shot("S02", 2.0, step=1, h=603, spp=12)
 def s02():
     """Arka kose: hava cikisi ve bakir petekler"""
     L = A.build_laptop(Screen().img)
@@ -239,7 +239,7 @@ def s02():
     return upd, []
 
 
-@shot("S03", 4.0, step=3, h=603, spp=10)
+@shot("S03", 4.0, h=603, spp=10, seq=[*range(0, 24, 3), *range(24, 84), *range(84, 120, 3), 119])
 def s03():
     """Kapak: isik LEGION yazisini ortaya cikarir"""
     L = A.build_laptop(Screen().img)
@@ -711,19 +711,20 @@ def m7():
     return upd, [cam]
 
 
-@shot("M8", .5, step=2, spp=9, blur=True)
+@shot("M8", .5, step=1, spp=9, blur=True)
 def m8():
     """Arkadan LEGION"""
     S, L = montage_laptop(deg=76)
     floor(.14)
+    tint(L.M["lid"], (.030, .032, .037)), tint(L.M["logo"], (.70, .74, .82), .14)
     halo((0, -8, 1.2), (8, 4.2), "#7A1A2E", 1.1)
-    sw = area("s", (3, 4.0, 2.4), (0, 1.4, 1.1), .8, 85, (.84, .91, 1), sy=2.2)
+    sw = area("s", (3, 4.0, 2.4), (0, 1.4, 1.1), 1.9, 190, (.84, .91, 1), sy=2.2)
     area("rl", (-3.4, -.6, 2.4), (0, 1.2, 1.2), .4, 34, (1, .45, .30), sy=2.4)
     area("rr", (3.4, -.6, 2.4), (0, 1.2, 1.2), .4, 34, (1, .35, .45), sy=2.4)
     cam = camera(58)
 
     def upd(t):
-        x = lerp(1.9, -.55, out_cubic(t * 2.1))
+        x = lerp(2.5, -.35, out_cubic(t * 2.1))
         sw.location = (x, 3.9, 2.35)
         aim(sw, (x * .3, .7, 1.1))
         cam_move(cam, (lerp(.95, .72, t * 2), lerp(4.45, 4.05, t * 2), 1.05), (0, .72, 1.08), f=3.4, focus=(0, .72, 1.1))
