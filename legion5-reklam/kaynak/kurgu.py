@@ -198,18 +198,23 @@ def kenar_yumusat(g):
     return g + (b - g) * m
 
 
-def zoom_bulanik(img, g):
-    """Ekrana dalarken merkezden disa hareket bulanikligi (log uzayinda)"""
-    if g < .004:
+def dalis(img, u):
+    """S10 sonu: kamera hizlanarak pelerinin siyahina dalar; bulaniklik gercek hizla orantili (180 derece obturator)"""
+    k = clamp((u - 88) / 31)
+    if k <= 0:
         return img
+    S = math.exp(1.90 * k ** 2.4)
+    g = 1.90 * 2.4 * k ** 1.4 / 31 * .55
     h, w = img.shape[:2]
-    out = np.zeros_like(img)
-    n = 7
-    for i in range(n):
-        s = 1 + g * (i / (n - 1) - .5)
-        M = np.array([[s, 0, w / 2 * (1 - s)], [0, s, h / 2 * (1 - s)]])
-        out += cv2.warpAffine(img, M, (w, h), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
-    return out / n
+    cx, cy = .56 * w, .62 * h
+    for adim, n in ((g, 7), (g / 7, 6)):                           # iki gecis: 42 ornek, basamak gorunmez
+        out = np.zeros_like(img)
+        for i in range(n):
+            s = (S if adim is g else 1.0) * (1 + adim * (i / (n - 1) - .5))
+            M = np.array([[s, 0, cx * (1 - s)], [0, s, cy * (1 - s)]])
+            out += cv2.warpAffine(img, M, (w, h), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+        img = out / n
+    return img
 
 
 def parilti(x, g):
@@ -562,8 +567,8 @@ def kare(n):
         z, dx, dy, r, p = darbe(t)
         bant = n < 235
         ho = H - 2 * BANT if bant else H
-        if ad == "S10" and u > 88:
-            g = zoom_bulanik(g, .10 * smooth(seg(u, 88, 104)))
+        if ad == "S10":
+            g = dalis(g, u)
         if g.shape[1] > 900 and ad != "S11":
             g = kenar_yumusat(g)
         g = yerlestir(g, ho, z, dx, dy, r)

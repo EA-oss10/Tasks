@@ -326,7 +326,7 @@ def s05():
         S.set(int(t * FPS) + 130)
         A.rgb(L, strength=1, phase=.64 + t * .16)
         L.deck_grp.location.z = 1.50 * k
-        B.root.location.z = lerp(-.05, .02, k)
+        B.root.location.z = lerp(-.05, .02, k) - .14 * (1 - seg(t, .105, .13))      # kapaliyken borular klavyeden tasmasin
         L.tray_grp.location.z = -.95 * k
         for _, r in B.fans:
             r.rotation_euler.z = -t * 21
