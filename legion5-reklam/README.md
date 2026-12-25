@@ -20,4 +20,4 @@ Filmdeki laptop: Intel Core i9-14900HX, GeForce RTX 5070, 32 GB DDR5, 1 TB SSD, 
 | Laptopun kendisi | `kaynak/model.py`, `kaynak/internals.py` |
 | Müzik | `kaynak/muzik.py` |
 
-Filmi yeniden üretmek için: `kaynak/yap.sh` (ekran kartsız 4 çekirdekte yaklaşık 1–1,5 saat).
+Filmi yeniden üretmek için: `kaynak/yap.sh` (ekran kartsız 4 çekirdekte yaklaşık 1,5–2 saat).
