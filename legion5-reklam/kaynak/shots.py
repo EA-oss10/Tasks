@@ -345,7 +345,7 @@ def board_wave(B, cx, cy, col, power, phase, period=.8, width=.085, falloff=-1.3
     n["color"].outputs[0].default_value = hexc(col)
 
 
-@shot("S06", 4.0, step=2, spp=9)
+@shot("S06", 4.0, spp=9, seq=[*range(0, 66), *range(66, 120, 2), 119])
 def s06():
     """i9-14900HX: 24 cekirdek sirayla yanar"""
     B = I.build_board(heatsink=False)
@@ -378,7 +378,7 @@ def s06():
     return upd, []
 
 
-@shot("S07", 4.0, step=2, spp=9)
+@shot("S07", 4.0, spp=9, seq=[*range(0, 22), *range(22, 58, 2), *range(58, 66), *range(66, 72, 2), *range(72, 88), *range(88, 120, 2), 119])
 def s07():
     """RTX 5070: isin izleme isinlari + 4 adet GDDR7"""
     B = I.build_board(heatsink=False)
@@ -432,6 +432,8 @@ def s07():
             span(pr[0], src, src + (hit - src) * max(life, .001), .00062)
             rf = Vector((-d.x, -d.y, d.z))
             l2 = seg(t, .04 * i + .22, .04 * i + .45)
+            if l2 <= 0:                                            # isin gelmeden yongada nokta parlamasin
+                hit = hit + Vector((0, 0, 40))
             span(pr[1], hit, hit + rf * max(2.6 * l2, .0005), .00062)
         m.node_tree.nodes["E"].inputs[1].default_value = 8.0 * (1 + 1.6 * math.exp(-max(0, t - 2) * 4) * (t >= 2))
         gl.data.energy = .9 * on + (2.2 * math.exp(-(t - 2) * 4) if t >= 2 else 0)

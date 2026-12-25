@@ -383,7 +383,8 @@ def yazilar(im, t):
         iz = lerp(0, 1.6, seg(t, 4, 6.2))
         x = W / 2 - (gen + iz * len(m)) / 2
         on = lerp(x - 260, x + gen + 340, seg(t, 4.05, 4.85))
-        son = lerp(x + gen + 420, x - 60, seg(t, 5.15, 5.90))          # yaziyi kapaktan gecen isik siler (sagdan sola)
+        # yaziyi kapaktan gecen isik siler (sagdan sola): sinir, isigin kadrajdaki sol kenarini izler
+        son = np.interp(t, (5.0, 5.067, 5.2, 5.333, 5.467, 5.6, 5.8, 5.9), (2000, 1740, 1420, 1070, 820, 620, 370, 240))
         yaz(im, m, "kalin", 74, x, H / 2 + 24, iz=iz, isik=lambda q: np.clip((on - q) / 240, 0, 1) * np.clip((son - q) / 260, 0, 1))
     # ---- 2. perde
     if 12.0 <= t < 14.0:
@@ -400,7 +401,7 @@ def yazilar(im, t):
             if t >= 16.0:
                 yaz(im, "emrinde.", "kalin", 54, SOL + en("24 çekirdek, ", "kalin", 54), 894, harf(t, 16.0, .012, .3), q)
         yaz(im, "32 iş parçacığı", "orta", 34, SOL, 956, harf(t, 16.5, .008), cik(t, 17.80, .004), .82)
-        yaz(im, "5,8 GHz'e kadar turbo hız", "orta", 34, SOL, 1003, harf(t, 16.75, .008), cik(t, 17.80, .004), .82)
+        yaz(im, "5,8 GHz’e kadar turbo hız", "orta", 34, SOL, 1003, harf(t, 16.75, .008), cik(t, 17.80, .004), .82)
     if 18.0 <= t < 22.0:
         g = smooth(seg(t, 18.0, 18.3)) * (1 - smooth(seg(t, 21.75, 21.98)))
         karart(im, (-200, 700, 760, 1300), 160, .76 * g)
